@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stepcache"
+version = "1.0.0"
+description = "StepCache：面向 vLLM 的步骤级输出缓存——以生成过程自身的输出分布切分步骤并注入可复用输出，生产级高并发集成。"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "StepCache" }]
+keywords = [
+    "llm",
+    "vllm",
+    "cache",
+    "inference",
+    "logprobs",
+    "decoding",
+    "rag",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+    "transformers>=4.40",
+]
+
+[project.optional-dependencies]
+# vLLM 为可选依赖：安装后 engine.kind="vllm"/"auto" 可用。
+# 版本支持面见 README（公开 API 适配，0.6.4+ 的 V1 与 0.4.0-0.10.2 的 V0 入口）。
+vllm = ["vllm>=0.6.4"]
+dev = ["pytest>=8", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.scripts]
+stepcache = "stepcache.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["stepcache*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
