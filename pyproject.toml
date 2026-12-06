@@ -3,7 +3,9 @@ requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "stepcache"
+# PyPI 发行名带 gmunitx- 前缀（pypi.org 上 stepcache 已被占用）；
+# import 包名与 CLI 命令仍为 stepcache。
+name = "gmunitx-stepcache"
 version = "1.0.0"
 description = "StepCache：面向 vLLM 的步骤级输出缓存——以生成过程自身的输出分布切分步骤并注入可复用输出，生产级高并发集成。"
 readme = "README.md"
