@@ -40,15 +40,7 @@ pip install -e ".[dev]"     # 开发依赖
 
 vLLM 是**可选**依赖：未安装时 `engine.kind="local"`（本地 transformers 引擎）可用于测试与小规模部署；`engine.kind="auto"` 在可导入 vLLM 时优先使用 vLLM。
 
-**vLLM 版本支持面**：
-
-| vLLM 版本 | 引擎 | 支持情况 |
-|---|---|---|
-| 0.6.4 – 0.34.0 | V1 (`AsyncLLM`) | ✅ 主要路径；0.10.1+ 的 abort 会在生成器上投递 `finish_reason=abort`，0.7.x–0.9.2 由适配器取消生成任务收尾 |
-| 0.4.0 – 0.6.3 | V0 (`AsyncLLMEngine`) | ✅ 回退路径（`prompt_token_ids=` 旧参数） |
-| 0.11.0+ | V0 已删除 | 仅剩 V1，天然支持 |
-
-未覆盖的版本会得到明确的 `EngineNotSupportedError`，而不是静默失败。
+未覆盖的 vLLM 版本会得到明确的 `EngineNotSupportedError`，而不是静默失败。
 
 ---
 
